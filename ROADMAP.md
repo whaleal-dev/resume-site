@@ -1,5 +1,11 @@
 # Roadmap
 
+## 2026-12-21 全站接入 Umami 访问统计
+
+- 首页 index.html 与项目详情页 project.html 的 head 中引入 cloud.umami.is 统计脚本，defer 异步加载不阻塞渲染，用于统计站点访问量。
+- 推送方式：本机 osxkeychain 无 github.com 的 https 凭据且 gh token 失效，改用 SSH（git@github.com:whaleal-dev/resume-site.git）推送，并将 remote 永久切换为 SSH。
+- 线上验收：https://docs.whaleal.com/resume-site/ 首页与 project.html 均返回 200，且两页均含完整 umami 脚本标签（data-website-id=6f5c4a85-b430-4080-abb8-33fbaa7e76a9）。
+
 ## 2026-12-21 首页 Links 友情链接
 
 - 首页 footer 新增「Links」友情链接区块，收录 docs.whaleal.com 独立子站 7 个链接（quick-sms、aihub、mongo-sync、rds-sync、mongo-analyzer、mongodb-exam-web、IELTS 雅思学习），新标签页打开并加 nofollow。
@@ -18,10 +24,11 @@
 
 ## 当前阶段
 
-网站处于日常维护阶段；2026-12-21 首页新增 Links 友情链接并收录独立子站，已推送并通过 GitHub Pages 发布与线上验收，当前入口为 `https://docs.whaleal.com/resume-site/`。
+网站处于日常维护阶段；2026-12-21 全站接入 Umami 访问统计脚本，已推送并通过 GitHub Pages 发布与线上验收，当前入口为 `https://docs.whaleal.com/resume-site/`。
 
 ## 已完成
 
+- 2026-12-21：首页与项目详情页接入 Umami 访问统计脚本（cloud.umami.is，defer 异步加载）；remote 由 https 切换为 SSH。
 - 2026-12-21：首页 footer 新增 Links 友情链接并收录 docs.whaleal.com 独立子站 7 个链接，新标签页打开并加 nofollow；.gitignore 新增 .tmp/ 忽略临时文件。
 - 2026-10-22：中英文内容提交 `364e305` 的 Pages 构建与部署成功，线上 38 个网站文件逐字节匹配该公开提交；首页与三个详情页的双语切换、跨页保留及移动端验证通过。
 - 2026-10-22：实现首页与三个详情页的中文／英文切换，默认中文，URL 参数优先于保存选择，跨页与刷新保持语言；正文、图注、元信息及图片预览提示完成翻译，原图保留来源语言。使用原生 HTML、CSS、JavaScript，无新增依赖；英文小屏项目卡、终端与页头布局验证通过。
@@ -48,6 +55,7 @@
 
 ## 最近验证
 
+- 2026-12-21 21:44（线上）：内容提交 `5067fb5` 通过 SSH 推送至 main。https://docs.whaleal.com/resume-site/ 首页与 project.html 均返回 200，且两页均含完整 umami 脚本标签（data-website-id=6f5c4a85-b430-4080-abb8-33fbaa7e76a9）。
 - 2026-12-21（线上）：内容提交 `4ba9655` 对应工作流 `50802503184` 的 build 与部署均 success。https://docs.whaleal.com/resume-site/ 首页返回 200，友链区块与 7 个独立子站链接已上线，github.io 默认入口 301 跳转至该地址；发布前首页与三个详情页在 390px 无横向溢出，友链 7 链接齐全。
 - 2026-10-22（中英文线上验收）：内容提交 `364e3054fc258a95ec640494382259190ae5e976` 对应工作流 `39786918090` 的 build、deploy、report-build-status 均为 `success`，GitHub Pages 部署 `7253491796` 为 `success`。HTTPS 线上 38 个网站文件与公开提交逐字节一致。断线后重新验证四页双语、320／375／768／1024／1440px 共 40 组布局与译文，全部图库加载、切换参数保留、刷新记忆、键盘打开项目、灯箱缩放／关闭／焦点返回及非法项目 ID 回退通过，控制台无错误；独立线上操作确认语言切换和跨页保留正常。
 - 2026-10-22（中英文发布前）：公开副本在 `/resume-site/` 子路径通过四页双语、320／375／768／1024／1440px 共 40 组布局与译文检查；跨页跳转、查询参数与锚点保持、语言记忆、非法参数、存储被禁用、全部图库图片及灯箱操作验证通过，浏览器控制台无警告或错误。独立复核另覆盖 9 档宽度共 45 次页面检查。38 个白名单文件与开发源一致（首页源码地址转换为公开仓库），未发现手机号或常见凭据模式；JS 语法与差异空白检查通过。

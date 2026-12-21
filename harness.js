@@ -10,7 +10,17 @@
   const href = (relative) => {
     const url = new URL(relative, location.href);
     url.searchParams.set("lang", language);
-    return `${url.pathname}${url.search}${url.hash}`;
+    // 保留相对路径，避免根绝对路径（/xxx）在 file:// 预览或子路径部署下
+    // 被解析到站点根而打不开。同源时返回相对于当前文档目录的路径。
+    if (url.origin === location.origin) {
+      const currentDir = location.href.slice(0, location.href.lastIndexOf("/") + 1);
+      const targetUrl = url.href;
+      if (targetUrl.startsWith(currentDir)) {
+        const tail = targetUrl.slice(currentDir.length);
+        if (tail && !tail.includes("/")) return tail;
+      }
+    }
+    return url.href;
   };
   window.resumeI18n = { language, text, href };
   document.documentElement.lang = text("zh-CN", "en");

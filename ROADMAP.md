@@ -1,5 +1,11 @@
 # Roadmap
 
+## 2026-12-21 修复「打开完整档案」按钮在 file:// 预览下打不开
+
+- 根因：`harness.js` 的 `href()` 把站内相对链接重写为根绝对路径（`${url.pathname}${url.search}${url.hash}`）。在 `file://` 直接打开或内置预览面板/任意子路径部署下，按钮 href 变成 `/D:/.../project.html?id=ddt&lang=zh`，浏览器按站点根解析导致 404 / 打不开；域名根部署下恰好正常，故线上未暴露。
+- 修复：`href()` 在同源且目标位于当前文档目录时返回相对当前目录的路径（`project.html?id=ddt&lang=zh`），其余情况回退完整绝对 URL；不再产出根绝对路径。
+- 验证：无头 Chrome 加载 file:// 首页，三张卡片按钮与 data-href 均为 `project.html?id=…&lang=zh`；http 根路径与模拟 `/resume-site/` 子路径下同样为相对路径；详情页返回链接 `index.html?lang=zh#projects` 与 h1（mongo-sync）正常；三个详情页资源均 200；`node --check harness.js` 通过。
+
 ## 2026-12-21 全站接入 Umami 访问统计
 
 - 首页 index.html 与项目详情页 project.html 的 head 中引入 cloud.umami.is 统计脚本，defer 异步加载不阻塞渲染，用于统计站点访问量。

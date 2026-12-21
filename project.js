@@ -1,5 +1,5 @@
 /* ============================================================
-   LI HE PING · case file renderer (WAP / DDT / ARCHIVE)
+   LI HE PING · case file renderer (WAP / MONGO-SYNC / ARCHIVE)
    ============================================================ */
 document.documentElement.classList.add("js");
 
@@ -35,22 +35,22 @@ const projects = {
       ["assets/wap/aws-infrastructure-orchestration.svg", "WAP 云资源自动化交付：AWS EC2 首次编排流程"],
       ["assets/wap/aws-mongodb-provisioning.svg", "WAP 通过 AWS 自动创建 MongoDB 集群"],
       ["assets/wap/k8s-mongodb-provisioning.svg", "WAP 使用 Kubernetes 创建 MongoDB 集群（纳管流程）"],
-      ["assets/wap/image7.png", "WAP 备份逻辑：DDT 全量备份与 S3 快照恢复"],
+      ["assets/wap/image7.png", "WAP 备份逻辑：mongo-sync 全量备份与 S3 快照恢复"],
       ["assets/wap/image8.png", "WAP 基于 Oplog 的恢复策略：mongodump / mongorestore"],
       ["assets/wap/event-group.svg", "WAP 事件组与 Agent 生命周期：异步运维任务的可控编排"],
       ["assets/wap/credential-encryption.svg", "WAP 敏感配置信息加密与按需解密"]
     ]
   },
   ddt: {
-    name: "Document Data Transfer",
-    code: "DDT / MONGODB DATA MIGRATION",
+    name: "mongo-sync",
+    code: "MONGO-SYNC / MONGODB DATA SYNC ENGINE",
     period: "2021.06 — 2021.10",
     role: "独立开发",
-    stack: "Java · Maven · MongoDB · Oplog · Kafka · CDC",
+    stack: "Java 8 · Maven · MongoDB · Oplog / ChangeStream · Kafka · Disruptor",
     outcome: "全量 30 万条/秒 · 实时 10 万条/秒 / 50TB+",
-    intro: "MongoDB 数据迁移与同步平台，支持单节点、副本集及分片集群之间的全量迁移、增量实时同步与断点续传，保障数据迁移的一致性。",
+    intro: "MongoDB 数据同步引擎（曾用名 DDT / MongoT，后演进为开源产品 mongo-sync），支持单节点、副本集及分片集群之间的全量迁移、增量实时同步与断点续传，覆盖全量∥增量、DDL 跟随、多库表过滤与数据校验。",
     resume: [
-      ["项目职责", "独立开发 MongoDB 数据迁移与同步平台，从 0 到 1 负责架构设计；以 Maven 多模块构建可插拔引擎，支持全量、增量及全量 + 增量三种模式，负责 CDC 链路、性能优化与一致性校验。"],
+      ["项目职责", "独立开发 MongoDB 数据同步引擎，从 0 到 1 负责架构设计；以 Maven 多模块构建可插拔引擎，支持全量、增量及全量 + 增量三种模式，负责 CDC 链路、性能优化与一致性校验。项目后续演进为开源产品 mongo-sync。"],
       ["技术挑战", "在海量数据迁移时兼顾吞吐、生产库压力、顺序性、失败恢复与源目标一致性；通过 DML / DDL Topic、Partition Key 与 DDL Barrier 支持有序消费和水平扩展，实现同步延迟 ≤1 秒。"],
       ["项目成果", "全量同步吞吐达 30 万条/秒，实时同步达 10 万条/秒；服务 10+ 企业生产环境，累计迁移数据超 50TB。"]
     ],
@@ -63,15 +63,16 @@ const projects = {
       ["实时同步限流闭环", "实时写入线程根据缓存水位双向自适应：缓存持续高于 60% 触发扩容，持续低于 20% 触发缩容。扩缩容采用统一基准——100 万条平均耗时，并设置 ±5% 容忍带；每次调整后冷却 2 分钟。配合读取端缓存水位背压，构成完整的闭环自适应系统。"],
       ["数据一致性校验", "设计多种组合校验机制，对全量及增量同步结果进行源端与目标端一致性校验，保障迁移数据完整性。针对大规模迁移优化读取、转换及批量写入流程，结合并发控制与动态限流，实现全量同步 30 万条/秒、实时同步 10 万条/秒。"],
       ["逻辑一致性与恢复", "架构上不依赖物理时钟。备份 Agent 向全部分片发起逻辑冻结协商，获取各分片 Oplog 的 lastApplied，并将 <code>&lt;shard_id, timestamp&gt;</code> 键值对保存为本次备份的全局一致性元数据。这一设计参考 MongoDB clusterTime，确保分片环境恢复时可定位一致的数据视图。"],
-      ["测试数据", "原始文档附有全量同步与实时同步的性能、CPU、内存对比，以及不同分片边界查询策略的复杂度分析。测试详情链接：<a href='https://docs.whaleal.com/mongo-sync/' target='_blank' rel='noreferrer'>Mongo Sync 同步文档 ↗</a>。"]
+      ["现役开源产品 mongo-sync", "该项目后续演进为开源产品 mongo-sync（Java 8+）：支持仅全量、全量∥增量并行、全量后追平、仅增量四种同步模式；ChangeStream 与 Oplog 双捕获通道随源端拓扑自适应；<code>_id</code> 分桶 + LMAX Disruptor 背压保证同文档有序写；支持 Kafka Sink、多库表过滤、位点持久化、<code>canCommit</code> / <code>commit</code> 状态机，以及 COUNT / ID / FULL 三种数据校验。项目文档见 <a href='https://docs.whaleal.com/mongo-sync/' target='_blank' rel='noreferrer'>mongo-sync 文档 ↗</a>。"],
+      ["测试数据", "原始文档附有全量同步与实时同步的性能、CPU、内存对比，以及不同分片边界查询策略的复杂度分析。测试详情链接：<a href='https://docs.whaleal.com/mongo-sync/' target='_blank' rel='noreferrer'>mongo-sync 同步文档 ↗</a>。"]
     ],
     images: [
-      ["assets/ddt/full-dataflow.svg", "DDT 全量同步核心数据流：范围切分与有界缓存"],
-      ["assets/ddt/full-adaptive-throttling.svg", "DDT 全量迁移双线程自适应限流策略"],
-      ["assets/ddt/image3.png", "DDT 分片边界查询策略对比（一亿条数据）"],
-      ["assets/ddt/realtime-dataflow.svg", "DDT 实时同步实际数据流：三层有界队列"],
-      ["assets/ddt/realtime-throttling.svg", "DDT 实时同步写入线程自适应扩缩容"],
-      ["assets/ddt/image10.png", "DDT 性能对比：全量同步 vs 实时同步（QPS / CPU / 内存）"]
+      ["assets/ddt/full-dataflow.svg", "mongo-sync 全量同步核心数据流：范围切分与有界缓存"],
+      ["assets/ddt/full-adaptive-throttling.svg", "mongo-sync 全量迁移双线程自适应限流策略"],
+      ["assets/ddt/image3.png", "mongo-sync 分片边界查询策略对比（一亿条数据）"],
+      ["assets/ddt/realtime-dataflow.svg", "mongo-sync 实时同步实际数据流：三层有界队列"],
+      ["assets/ddt/realtime-throttling.svg", "mongo-sync 实时同步写入线程自适应扩缩容"],
+      ["assets/ddt/image10.png", "mongo-sync 性能对比：全量同步 vs 实时同步（QPS / CPU / 内存）"]
     ]
   },
   archive: {
@@ -130,7 +131,7 @@ const projectsEn = {
       ["assets/wap/aws-infrastructure-orchestration.svg", "WAP automated cloud provisioning: initial AWS EC2 orchestration"],
       ["assets/wap/aws-mongodb-provisioning.svg", "WAP automated MongoDB cluster creation on AWS"],
       ["assets/wap/k8s-mongodb-provisioning.svg", "WAP MongoDB cluster creation and management on Kubernetes"],
-      ["assets/wap/image7.png", "WAP backup workflow: DDT full backups and S3 snapshot recovery"],
+      ["assets/wap/image7.png", "WAP backup workflow: mongo-sync full backups and S3 snapshot recovery"],
       ["assets/wap/image8.png", "WAP Oplog-based recovery: mongodump / mongorestore"],
       ["assets/wap/event-group.svg", "WAP event groups and Agent lifecycle: controlled orchestration of asynchronous operations"],
       ["assets/wap/credential-encryption.svg", "WAP sensitive configuration encryption and on-demand decryption"]
@@ -139,9 +140,9 @@ const projectsEn = {
   ddt: {
     role: "Sole developer",
     outcome: "Full sync: 300k records/s · real-time: 100k records/s / 50TB+",
-    intro: "A MongoDB migration and synchronization platform supporting full migration, incremental real-time synchronization, and checkpoint recovery between standalone instances, replica sets, and sharded clusters, with migration consistency checks.",
+    intro: "A MongoDB data synchronization engine (formerly DDT / MongoT, later evolved into the open-source mongo-sync), supporting full migration, incremental real-time synchronization, and checkpoint recovery between standalone instances, replica sets, and sharded clusters, with full and incremental sync, DDL following, multi-namespace filtering, and data verification.",
     resume: [
-      ["Responsibilities", "Independently designed and developed the MongoDB migration and synchronization platform from the ground up. Built a pluggable engine with Maven modules for full, incremental, and combined full plus incremental modes, including the CDC pipeline, performance tuning, and consistency verification."],
+      ["Responsibilities", "Independently designed and developed the MongoDB synchronization engine from the ground up. Built a pluggable engine with Maven modules for full, incremental, and combined full plus incremental modes, including the CDC pipeline, performance tuning, and consistency verification. The project later evolved into the open-source product mongo-sync."],
       ["Technical challenges", "Balanced throughput, production database load, ordering, failure recovery, and source-to-target consistency during large migrations. Designed ordered consumption and horizontal scaling with DML / DDL topics, partition keys, and a DDL Barrier, achieving synchronization latency of no more than one second."],
       ["Outcomes", "Reached 300,000 records/s for full synchronization and 100,000 records/s for real-time synchronization. Served 10+ enterprise production environments and migrated more than 50TB of data."]
     ],
@@ -154,15 +155,16 @@ const projectsEn = {
       ["Real-time throttling feedback loop", "Adapted the number of real-time write threads to buffer utilization: sustained utilization above 60% triggers scale-out, while sustained utilization below 20% triggers scale-in. Both directions use the average time to process one million records as their benchmark, with a ±5% tolerance band and a two-minute cooldown after each adjustment. Reader backpressure based on buffer utilization completes the adaptive feedback loop."],
       ["Data consistency verification", "Combined multiple verification methods to compare full and incremental synchronization results between source and target. Optimized reads, transformations, and bulk writes for large migrations, using concurrency control and dynamic throttling to achieve 300,000 records/s for full synchronization and 100,000 records/s for real-time synchronization."],
       ["Logical consistency and recovery", "The architecture does not depend on physical clocks. A backup Agent negotiates a logical freeze across all shards, obtains each shard's Oplog lastApplied value, and stores <code>&lt;shard_id, timestamp&gt;</code> pairs as global consistency metadata for the backup. Inspired by MongoDB clusterTime, this design locates a consistent data view during recovery in sharded environments."],
-      ["Benchmark data", "The original documents compare full and real-time synchronization performance, CPU usage, and memory usage, and analyze the complexity of different partition-boundary queries. Benchmark details: <a href='https://docs.whaleal.com/mongo-sync/' target='_blank' rel='noreferrer'>Mongo Sync Docs ↗</a>."]
+      ["Current open-source product: mongo-sync", "The project later evolved into the open-source product mongo-sync (Java 8+): four sync modes (full only, full ∥ incremental, full then catch-up, incremental only); ChangeStream and Oplog capture channels adapting to source topology; <code>_id</code> bucketing with LMAX Disruptor backpressure for ordered writes; Kafka Sink, multi-namespace filtering, offset persistence, a <code>canCommit</code> / <code>commit</code> state machine, and COUNT / ID / FULL verification. See <a href='https://docs.whaleal.com/mongo-sync/' target='_blank' rel='noreferrer'>mongo-sync docs ↗</a>."],
+      ["Benchmark data", "The original documents compare full and real-time synchronization performance, CPU usage, and memory usage, and analyze the complexity of different partition-boundary queries. Benchmark details: <a href='https://docs.whaleal.com/mongo-sync/' target='_blank' rel='noreferrer'>mongo-sync docs ↗</a>."]
     ],
     images: [
-      ["assets/ddt/full-dataflow.svg", "DDT full synchronization data flow: range partitioning and bounded buffers"],
-      ["assets/ddt/full-adaptive-throttling.svg", "DDT adaptive throttling for full migration with two threads"],
-      ["assets/ddt/image3.png", "DDT partition-boundary query comparison with 100 million records"],
-      ["assets/ddt/realtime-dataflow.svg", "DDT real-time synchronization data flow: three layers of bounded queues"],
-      ["assets/ddt/realtime-throttling.svg", "DDT adaptive scaling of real-time synchronization write threads"],
-      ["assets/ddt/image10.png", "DDT full and real-time synchronization benchmarks: QPS, CPU, and memory"]
+      ["assets/ddt/full-dataflow.svg", "mongo-sync full synchronization data flow: range partitioning and bounded buffers"],
+      ["assets/ddt/full-adaptive-throttling.svg", "mongo-sync adaptive throttling for full migration with two threads"],
+      ["assets/ddt/image3.png", "mongo-sync partition-boundary query comparison with 100 million records"],
+      ["assets/ddt/realtime-dataflow.svg", "mongo-sync real-time synchronization data flow: three layers of bounded queues"],
+      ["assets/ddt/realtime-throttling.svg", "mongo-sync adaptive scaling of real-time synchronization write threads"],
+      ["assets/ddt/image10.png", "mongo-sync full and real-time synchronization benchmarks: QPS, CPU, and memory"]
     ]
   },
   archive: {

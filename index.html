@@ -75,8 +75,8 @@
 
         <div class="metrics-band">
           <div class="container">
-            <div class="metric"><b data-en="300&lt;em&gt;K docs/s&lt;/em&gt;">30<em>万条/s</em></b><span data-en="DDT full-sync throughput">DDT 全量同步吞吐</span></div>
-            <div class="metric"><b>50<em>TB+</em></b><span data-en="DDT total data migrated">DDT 累计迁移数据</span></div>
+            <div class="metric"><b data-en="300&lt;em&gt;K docs/s&lt;/em&gt;">30<em>万条/s</em></b><span data-en="mongo-sync full-sync throughput">mongo-sync 全量同步吞吐</span></div>
+            <div class="metric"><b>50<em>TB+</em></b><span data-en="mongo-sync total data migrated">mongo-sync 累计迁移数据</span></div>
             <div class="metric"><b>200<em>+</em></b><span data-en="WAP managed MongoDB clusters">WAP 受管 MongoDB 集群</span></div>
             <div class="metric"><b>20<em>+</em></b><span data-en="WAP enterprise customers">WAP 企业级客户</span></div>
           </div>
@@ -210,9 +210,9 @@
 
         <article class="project-card reveal" data-href="project.html?id=ddt">
           <div class="pc-main">
-            <div class="pc-index"><span class="num">PROJECT / 02</span><span class="rule"></span><span class="pc-code">DDT · 2021</span></div>
-            <h3 class="pc-title">Document Data Transfer</h3>
-            <p class="pc-zh" data-en="MongoDB migration and real-time synchronization engine · Independently developed">MongoDB 迁移与实时同步引擎 · 独立开发</p>
+            <div class="pc-index"><span class="num">PROJECT / 02</span><span class="rule"></span><span class="pc-code">mongo-sync · 2021</span></div>
+            <h3 class="pc-title">mongo-sync</h3>
+            <p class="pc-zh" data-en="MongoDB data synchronization engine · Independently developed">MongoDB 数据同步引擎 · 独立开发</p>
             <p class="pc-lead" data-en="Designed full, incremental, and full + incremental synchronization modes from scratch. Oplog CDC, in-memory queues, and dynamic rate limiting support real-time synchronization and failure recovery. Further designed a Kafka CDC messaging architecture with a DDL Barrier for ordered consumption and horizontal scaling, with synchronization latency ≤1 second.">从 0 到 1 设计全量、增量及全量 + 增量三种同步模式，以 Oplog CDC、内存队列和动态限流支持实时同步与失败恢复；进一步设计 Kafka CDC 消息架构，结合 DDL Barrier 支持有序消费与水平扩展，同步延迟 ≤1 秒。</p>
             <div class="pc-tags">
               <span class="chip chip-tag">Oplog / Kafka</span>
@@ -226,8 +226,8 @@
             </div>
           </div>
           <a class="pc-figure" href="project.html?id=ddt" tabindex="-1" aria-hidden="true">
-            <img src="assets/ddt/image3.png" alt="DDT 分片边界查询策略对比" data-en-alt="DDT comparison of chunk boundary query strategies" loading="lazy">
-            <span class="fig-tag">CASE FILE 02 / DDT</span>
+            <img src="assets/ddt/image3.png" alt="mongo-sync 分片边界查询策略对比" data-en-alt="mongo-sync comparison of chunk boundary query strategies" loading="lazy">
+            <span class="fig-tag">CASE FILE 02 / MONGO-SYNC</span>
           </a>
         </article>
 
@@ -275,10 +275,10 @@
             </div>
             <div class="tl-body">
               <h3 data-en="Data Platform Software Company (Shanghai) &lt;small&gt;Java Developer&lt;/small&gt;">某数据平台软件公司（上海） <small>Java 工程师</small></h3>
-              <p data-en="Developed data platform, MongoDB migration and synchronization, and cloud operations products. Independently developed DDT and took responsibility for core development and project management of WAP.">负责数据平台、MongoDB 迁移同步与云运维产品研发；独立开发 DDT，承担 WAP 核心开发与项目管理。</p>
+              <p data-en="Developed data platform, MongoDB migration and synchronization, and cloud operations products. Independently developed the MongoDB sync engine (now the open-source mongo-sync, formerly DDT) and took responsibility for core development and project management of WAP.">负责数据平台、MongoDB 迁移同步与云运维产品研发；独立开发 MongoDB 同步引擎（现开源产品 mongo-sync，曾用名 DDT），承担 WAP 核心开发与项目管理。</p>
               <ul>
                 <li data-en="Built an AWS / privately deployed MongoDB services platform with Spring Boot, Spring Cloud, and Nacos, covering resource orchestration, agent execution, monitoring and alerts, backup and recovery, and auditing, with an integrated AI operations assistant.">基于 Spring Boot、Spring Cloud 与 Nacos 建设 AWS / 私有化 MongoDB 服务平台，覆盖资源编排、Agent 执行、监控告警、备份恢复与审计，并接入 AI 运维助手。</li>
-                <li data-en="Independently developed DDT full migration and Oplog CDC pipelines, then designed a Kafka architecture for ordered consumption. Supported rate limiting, failure recovery, and checkpoint-based resumption across 10+ production environments.">独立开发 DDT 全量迁移与 Oplog CDC 链路，进一步设计 Kafka 有序消费架构；支持限流、失败恢复与断点续传，服务 10+ 生产环境。</li>
+                <li data-en="Independently developed the full migration and Oplog CDC pipelines (the predecessor of the open-source mongo-sync), then designed a Kafka architecture for ordered consumption. Supported rate limiting, failure recovery, and checkpoint-based resumption across 10+ production environments.">独立开发全量迁移与 Oplog CDC 链路（现开源产品 mongo-sync 的前身），进一步设计 Kafka 有序消费架构；支持限流、失败恢复与断点续传，服务 10+ 生产环境。</li>
                 <li data-en="Contributed to core archiving platform development and built the Rocket scheduling engine, combining dynamic MySQL chunking, parallel reads, and idempotent writes to support 100+ recurring archiving tasks.">参与归档平台核心研发，自研 Rocket 调度引擎，结合 MySQL 动态分片、并行读取和幂等写入，支撑 100+ 周期性归档任务。</li>
               </ul>
             </div>

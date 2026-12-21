@@ -4,7 +4,7 @@
 
 - 站点：https://docs.whaleal.com/resume-site/
 - GitHub 默认入口：https://whaleal-dev.github.io/resume-site/ ，自动跳转到组织已有域名。
-- 项目：Whaleal Platform、Document Data Transfer、Data Migration Platform。
+- 项目：Whaleal Platform、mongo-sync（曾用名 DDT / MongoT）、Data Migration Platform。
 - 联系邮箱：`mlhp123@outlook.com`。
 
 ## 本地预览

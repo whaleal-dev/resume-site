@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1220" viewBox="0 0 1680 1220" role="img" aria-labelledby="title desc">
-  <title id="title">DDT 实时同步写入线程自适应扩缩容</title>
+  <title id="title">mongo-sync 实时同步写入线程自适应扩缩容</title>
   <desc id="desc">读取端固定单线程，缓存高于 60% 触发读取背压和写入扩容，低于 20% 持续五分钟触发写入缩容。扩缩容均按十万条写入耗时和百分之五容忍带决策，调整后冷却五分钟。</desc>
   <defs>
     <style>
@@ -37,8 +37,8 @@
   </defs>
 
   <rect width="1680" height="1220" fill="#ffffff"/>
-  <text x="48" y="56" class="title">DDT 实时同步写入线程自适应扩缩容</text>
-  <text x="48" y="84" class="subtitle">读取端由缓存水位背压保护；写入端以吞吐探测双向扩缩容，持续匹配当前流量与目标端承载力。</text>
+  <text x="48" y="56" class="title">mongo-sync 实时同步写入线程自适应扩缩容</text>
+  <text x="48" y="84" class="subtitle">曾用名 DDT / MongoT　·　读取端由缓存水位背压保护；写入端以吞吐探测双向扩缩容，持续匹配当前流量与目标端承载力。</text>
 
   <rect x="40" y="120" width="1600" height="250" rx="16" class="band"/>
   <text x="70" y="158" class="section">数据平面：读取端固定单线程，写入端动态并发</text>

@@ -1,5 +1,11 @@
 # Roadmap
 
+## 2026-12-21 架构图主推 mongo-sync，DDT 降为曾用名小字
+
+- 背景：首页/详情页文字标题已是 mongo-sync 大字、DDT 为正文小字，但详情页 8 张架构图（4 张引用 + 4 张旧版）标题仍以 30px 大字显示「DDT xxx」。
+- 改动：8 张 SVG 标题统一改为「mongo-sync xxx」（大字 class=title），副标题行开头加「曾用名 DDT / MongoT · 」（16px 小字 class=subtitle）。Kafka topic 名 `ddt-mongo-dml/ddl` 属技术名词未改。
+- 验证：无头 Chrome 渲染后主标题为 mongo-sync 大字、DDT 位于下方小字；8 张图全部含曾用名小字、无残留 DDT 大字标题。
+
 ## 2026-12-21 修复「打开完整档案」按钮在 file:// 预览下打不开
 
 - 根因：`harness.js` 的 `href()` 把站内相对链接重写为根绝对路径（`${url.pathname}${url.search}${url.hash}`）。在 `file://` 直接打开或内置预览面板/任意子路径部署下，按钮 href 变成 `/D:/.../project.html?id=ddt&lang=zh`，浏览器按站点根解析导致 404 / 打不开；域名根部署下恰好正常，故线上未暴露。

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1190" viewBox="0 0 1700 1190" role="img" aria-labelledby="title desc">
-  <title id="title">DDT 实时同步实际数据流</title>
+  <title id="title">mongo-sync 实时同步实际数据流</title>
   <desc id="desc">根据当前代码实现：Oplog 或 Change Stream 事件经过原始事件队列、命名空间队列、分桶队列后写入目标端。DDL 使用全局缓存排空，唯一索引集合固定桶并有序写入。</desc>
   <defs>
     <style>
@@ -35,8 +35,8 @@
   </defs>
 
   <rect width="1700" height="1190" fill="#ffffff"/>
-  <text x="48" y="56" class="title">DDT 实时同步实际数据流</text>
-  <text x="48" y="84" class="subtitle">基于当前 realtime 源码：三层有界队列解耦，按集合串行解析，按桶并行写入。</text>
+  <text x="48" y="56" class="title">mongo-sync 实时同步实际数据流</text>
+  <text x="48" y="84" class="subtitle">曾用名 DDT / MongoT　·　基于当前 realtime 源码：三层有界队列解耦，按集合串行解析，按桶并行写入。</text>
 
   <rect x="40" y="120" width="1620" height="385" rx="16" class="band"/>
   <text x="70" y="158" class="section">主流水线</text>

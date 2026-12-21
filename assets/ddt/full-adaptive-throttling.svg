@@ -33,8 +33,8 @@
   </defs>
 
   <rect width="1500" height="1040" fill="#ffffff"/>
-  <text x="48" y="54" class="title">DDT 全量迁移双线程自适应限流策略</text>
-  <text x="48" y="82" class="subtitle">读线程以队列水位快速跟随，写线程以吞吐梯度慢速寻优；队列是供需反馈与背压中枢。</text>
+  <text x="48" y="54" class="title">mongo-sync 全量迁移双线程自适应限流策略</text>
+  <text x="48" y="82" class="subtitle">曾用名 DDT / MongoT　·　读线程以队列水位快速跟随，写线程以吞吐梯度慢速寻优；队列是供需反馈与背压中枢。</text>
 
   <rect x="40" y="120" width="1420" height="275" rx="16" fill="#f8fafc" stroke="#dbe4ef" stroke-width="2"/>
   <text x="68" y="157" class="section">数据平面：生产者 - 消费者</text>

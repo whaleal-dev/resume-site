@@ -652,6 +652,17 @@ a.fig-card:hover { transform: translateY(-4px); border-color: var(--brand-line);
 .site-footer nav { display: flex; gap: 18px; }
 .site-footer nav a { font-size: 13px; color: rgba(255, 255, 255, .55); transition: color .2s; }
 .site-footer nav a:hover { color: #fff; }
+.site-footer .footer-friends { display: block; padding: 26px 0 0; }
+.friend-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 16px 0 22px;
+  border-top: 1px solid rgba(255, 255, 255, .08);
+}
+.friend-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: .16em; color: rgba(255, 255, 255, .4); text-transform: uppercase; flex: 0 0 auto; }
+.site-footer .friend-list { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 
 /* ============================================================
    CASE / PROJECT DETAIL PAGE

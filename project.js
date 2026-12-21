@@ -6,7 +6,7 @@ document.documentElement.classList.add("js");
 const projects = {
   wap: {
     name: "Whaleal Platform",
-    website: "https://www.whaleal.io/",
+    website: "https://www.whaleal.com/",
     code: "WAP / MONGODB DATA SERVICE PLATFORM",
     period: "2023.01 — 2026.03",
     role: "核心开发 + 项目管理",
@@ -63,7 +63,7 @@ const projects = {
       ["实时同步限流闭环", "实时写入线程根据缓存水位双向自适应：缓存持续高于 60% 触发扩容，持续低于 20% 触发缩容。扩缩容采用统一基准——100 万条平均耗时，并设置 ±5% 容忍带；每次调整后冷却 2 分钟。配合读取端缓存水位背压，构成完整的闭环自适应系统。"],
       ["数据一致性校验", "设计多种组合校验机制，对全量及增量同步结果进行源端与目标端一致性校验，保障迁移数据完整性。针对大规模迁移优化读取、转换及批量写入流程，结合并发控制与动态限流，实现全量同步 30 万条/秒、实时同步 10 万条/秒。"],
       ["逻辑一致性与恢复", "架构上不依赖物理时钟。备份 Agent 向全部分片发起逻辑冻结协商，获取各分片 Oplog 的 lastApplied，并将 <code>&lt;shard_id, timestamp&gt;</code> 键值对保存为本次备份的全局一致性元数据。这一设计参考 MongoDB clusterTime，确保分片环境恢复时可定位一致的数据视图。"],
-      ["测试数据", "原始文档附有全量同步与实时同步的性能、CPU、内存对比，以及不同分片边界查询策略的复杂度分析。测试详情链接：<a href='https://www.whaleal.io/docs/3.0.7/document-data-transfer/use-case/full-test/' target='_blank' rel='noreferrer'>Whaleal DDT Full Test ↗</a>。"]
+      ["测试数据", "原始文档附有全量同步与实时同步的性能、CPU、内存对比，以及不同分片边界查询策略的复杂度分析。测试详情链接：<a href='https://docs.whaleal.com/mongo-sync/' target='_blank' rel='noreferrer'>Mongo Sync 同步文档 ↗</a>。"]
     ],
     images: [
       ["assets/ddt/full-dataflow.svg", "DDT 全量同步核心数据流：范围切分与有界缓存"],
@@ -154,7 +154,7 @@ const projectsEn = {
       ["Real-time throttling feedback loop", "Adapted the number of real-time write threads to buffer utilization: sustained utilization above 60% triggers scale-out, while sustained utilization below 20% triggers scale-in. Both directions use the average time to process one million records as their benchmark, with a ±5% tolerance band and a two-minute cooldown after each adjustment. Reader backpressure based on buffer utilization completes the adaptive feedback loop."],
       ["Data consistency verification", "Combined multiple verification methods to compare full and incremental synchronization results between source and target. Optimized reads, transformations, and bulk writes for large migrations, using concurrency control and dynamic throttling to achieve 300,000 records/s for full synchronization and 100,000 records/s for real-time synchronization."],
       ["Logical consistency and recovery", "The architecture does not depend on physical clocks. A backup Agent negotiates a logical freeze across all shards, obtains each shard's Oplog lastApplied value, and stores <code>&lt;shard_id, timestamp&gt;</code> pairs as global consistency metadata for the backup. Inspired by MongoDB clusterTime, this design locates a consistent data view during recovery in sharded environments."],
-      ["Benchmark data", "The original documents compare full and real-time synchronization performance, CPU usage, and memory usage, and analyze the complexity of different partition-boundary queries. Benchmark details: <a href='https://www.whaleal.io/docs/3.0.7/document-data-transfer/use-case/full-test/' target='_blank' rel='noreferrer'>Whaleal DDT Full Test ↗</a>."]
+      ["Benchmark data", "The original documents compare full and real-time synchronization performance, CPU usage, and memory usage, and analyze the complexity of different partition-boundary queries. Benchmark details: <a href='https://docs.whaleal.com/mongo-sync/' target='_blank' rel='noreferrer'>Mongo Sync Docs ↗</a>."]
     ],
     images: [
       ["assets/ddt/full-dataflow.svg", "DDT full synchronization data flow: range partitioning and bounded buffers"],
